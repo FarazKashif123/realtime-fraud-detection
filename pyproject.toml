@@ -24,6 +24,7 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "pre-commit>=3.7"]
 [project.scripts]
 fraud-download = "fraud_detection.data.download:main"
 fraud-validate = "fraud_detection.data.validate:main"
+fraud-split = "fraud_detection.data.split:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
