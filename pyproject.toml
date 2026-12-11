@@ -16,7 +16,8 @@ dependencies = [
     "pandera>=0.20",
     "pyyaml>=6.0",
     "requests>=2.31",
-     "matplotlib>=3.8",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
 ]
 
 [project.optional-dependencies]
@@ -27,6 +28,7 @@ fraud-download = "fraud_detection.data.download:main"
 fraud-validate = "fraud_detection.data.validate:main"
 fraud-split = "fraud_detection.data.split:main"
 fraud-eda = "fraud_detection.eda:main"
+fraud-baseline = "fraud_detection.models.baseline:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
