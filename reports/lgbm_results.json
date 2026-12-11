@@ -1,0 +1,23 @@
+{
+  "best_params": {
+    "learning_rate": 0.011158871235969883,
+    "num_leaves": 126,
+    "min_child_samples": 12,
+    "subsample": 0.8029138187276779,
+    "colsample_bytree": 0.42417189333810257,
+    "reg_lambda": 2.881862277095657,
+    "scale_pos_weight": 13.359744471950055,
+    "subsample_freq": 1
+  },
+  "val_metrics": {
+    "pr_auc": 0.8687688011811856,
+    "roc_auc": 0.9859726571189023,
+    "recall_at_p50": 0.8727272727272727,
+    "recall_at_p80": 0.8727272727272727,
+    "precision": 1.0,
+    "recall": 0.7272727272727273,
+    "frauds_caught": 40,
+    "false_alarms": 0,
+    "frauds_missed": 15
+  }
+}

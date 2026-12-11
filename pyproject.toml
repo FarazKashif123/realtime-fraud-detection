@@ -18,6 +18,9 @@ dependencies = [
     "requests>=2.31",
     "matplotlib>=3.8",
     "scikit-learn>=1.4",
+    "lightgbm>=4.7",
+    "optuna>=4.0",
+    "joblib>=1.3",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +32,7 @@ fraud-validate = "fraud_detection.data.validate:main"
 fraud-split = "fraud_detection.data.split:main"
 fraud-eda = "fraud_detection.eda:main"
 fraud-baseline = "fraud_detection.models.baseline:main"
+fraud-train = "fraud_detection.models.train_lgbm:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
