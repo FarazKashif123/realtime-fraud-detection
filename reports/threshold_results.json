@@ -1,0 +1,53 @@
+{
+  "threshold": 0.12000000000000001,
+  "results": {
+    "val_default_0.5": {
+      "pr_auc": 0.8687688011811856,
+      "roc_auc": 0.9859726571189023,
+      "recall_at_p50": 0.8727272727272727,
+      "recall_at_p80": 0.8727272727272727,
+      "precision": 1.0,
+      "recall": 0.7272727272727273,
+      "frauds_caught": 40,
+      "false_alarms": 0,
+      "frauds_missed": 15,
+      "cost": 1500.0
+    },
+    "val_cost_based": {
+      "pr_auc": 0.8687688011811856,
+      "roc_auc": 0.9859726571189023,
+      "recall_at_p50": 0.8727272727272727,
+      "recall_at_p80": 0.8727272727272727,
+      "precision": 0.8,
+      "recall": 0.8727272727272727,
+      "frauds_caught": 48,
+      "false_alarms": 12,
+      "frauds_missed": 7,
+      "cost": 760.0
+    },
+    "test_default_0.5": {
+      "pr_auc": 0.7503293802549513,
+      "roc_auc": 0.983985895535758,
+      "recall_at_p50": 0.75,
+      "recall_at_p80": 0.7307692307692307,
+      "precision": 0.8571428571428571,
+      "recall": 0.6923076923076923,
+      "frauds_caught": 36,
+      "false_alarms": 6,
+      "frauds_missed": 16,
+      "cost": 1630.0
+    },
+    "test_cost_based": {
+      "pr_auc": 0.7503293802549513,
+      "roc_auc": 0.983985895535758,
+      "recall_at_p50": 0.75,
+      "recall_at_p80": 0.7307692307692307,
+      "precision": 0.6785714285714286,
+      "recall": 0.7307692307692307,
+      "frauds_caught": 38,
+      "false_alarms": 18,
+      "frauds_missed": 14,
+      "cost": 1490.0
+    }
+  }
+}

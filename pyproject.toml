@@ -34,6 +34,7 @@ fraud-split = "fraud_detection.data.split:main"
 fraud-eda = "fraud_detection.eda:main"
 fraud-baseline = "fraud_detection.models.baseline:main"
 fraud-train = "fraud_detection.models.train_lgbm:main"
+fraud-threshold = "fraud_detection.models.threshold:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
