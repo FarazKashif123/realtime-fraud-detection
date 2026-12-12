@@ -1,4 +1,7 @@
-"""Train simple baseline models and compare them on the validation set."""
+"""Train simple baseline models and compare them on the validation set.
+
+Baselines tell us what "good" means. Any fancy model later must beat these.
+"""
 
 from __future__ import annotations
 
@@ -15,6 +18,7 @@ from sklearn.preprocessing import StandardScaler
 from fraud_detection.config import PROJECT_ROOT
 from fraud_detection.data.validate import FEATURES, TARGET
 from fraud_detection.models.metrics import evaluate
+from fraud_detection.tracking import log_run
 
 logger = logging.getLogger(__name__)
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
@@ -56,6 +60,7 @@ def main() -> None:
         results[name] = evaluate(y_val, scores)
         accuracy = ((scores >= 0.5) == y_val).mean()
         results[name]["accuracy"] = float(accuracy)
+        log_run(name, {"model_type": type(model).__name__}, results[name])
 
     table = pd.DataFrame(results).T
     cols = ["accuracy", "pr_auc", "recall_at_p50", "frauds_caught", "false_alarms", "frauds_missed"]

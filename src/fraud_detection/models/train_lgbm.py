@@ -19,6 +19,7 @@ import pandas as pd
 from fraud_detection.config import PROJECT_ROOT
 from fraud_detection.data.validate import FEATURES, TARGET
 from fraud_detection.models.metrics import evaluate
+from fraud_detection.tracking import log_run
 
 logger = logging.getLogger(__name__)
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
@@ -100,6 +101,14 @@ def main() -> None:
     with open(REPORT_DIR / "lgbm_results.json", "w", encoding="utf-8") as f:
         json.dump({"best_params": best, "val_metrics": metrics}, f, indent=2)
     logger.info("Saved model to %s", MODEL_DIR / "lgbm.joblib")
+
+    log_run(
+        "lightgbm_optuna",
+        {**best, "n_trees": model.best_iteration_, "n_trials": N_TRIALS},
+        metrics,
+        model_path=MODEL_DIR / "lgbm.joblib",
+    )
+    logger.info("Logged run to MLflow")
 
 
 if __name__ == "__main__":
