@@ -35,6 +35,7 @@ fraud-eda = "fraud_detection.eda:main"
 fraud-baseline = "fraud_detection.models.baseline:main"
 fraud-train = "fraud_detection.models.train_lgbm:main"
 fraud-threshold = "fraud_detection.models.threshold:main"
+fraud-explain = "fraud_detection.models.explain:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
