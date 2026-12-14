@@ -30,7 +30,9 @@ def main() -> None:
 
     t = np.array(times_ms)
     print(f"{N_REQUESTS} requests to /predict (in-process, prediction + SHAP reasons)")
-    print(f"mean {t.mean():.1f} ms | median {np.median(t):.1f} ms | p95 {np.percentile(t, 95):.1f} ms")
+    print(
+        f"mean {t.mean():.1f} ms | median {np.median(t):.1f} ms | p95 {np.percentile(t, 95):.1f} ms"
+    )
 
 
 if __name__ == "__main__":

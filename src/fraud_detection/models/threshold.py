@@ -64,7 +64,15 @@ def main() -> None:
             results[f"{name}_{label}"] = m
 
     table = pd.DataFrame(results).T
-    cols = ["pr_auc", "recall", "precision", "frauds_caught", "false_alarms", "frauds_missed", "cost"]
+    cols = [
+        "pr_auc",
+        "recall",
+        "precision",
+        "frauds_caught",
+        "false_alarms",
+        "frauds_missed",
+        "cost",
+    ]
     print(f"\nCost of a missed fraud = {COST_MISSED_FRAUD}, of a false alarm = {COST_FALSE_ALARM}")
     print(f"Chosen cutoff = {threshold:.3f}\n")
     print(table[cols].round(3).to_string())
