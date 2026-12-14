@@ -22,6 +22,9 @@ dependencies = [
     "optuna>=4.0",
     "joblib>=1.3",
     "mlflow>=3.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
@@ -36,6 +39,7 @@ fraud-baseline = "fraud_detection.models.baseline:main"
 fraud-train = "fraud_detection.models.train_lgbm:main"
 fraud-threshold = "fraud_detection.models.threshold:main"
 fraud-explain = "fraud_detection.models.explain:main"
+fraud-benchmark = "fraud_detection.api.benchmark:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

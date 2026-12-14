@@ -1,0 +1,45 @@
+import lightgbm as lgb
+import numpy as np
+import pandas as pd
+import pytest
+from fastapi.testclient import TestClient
+
+from fraud_detection.api import app as api
+from fraud_detection.data.validate import FEATURES
+
+
+@pytest.fixture
+def client(monkeypatch):
+    # A tiny model so the test runs without the real trained model file.
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame(rng.normal(size=(500, len(FEATURES))), columns=FEATURES)
+    y = (X["V14"] < -1).astype(int)
+    model = lgb.LGBMClassifier(n_estimators=20, verbose=-1, random_state=0).fit(X, y)
+    monkeypatch.setattr(api, "load_model", lambda: (model, 0.5))
+    return TestClient(api.app)
+
+
+def transaction(**overrides):
+    tx = {f: 0.0 for f in FEATURES}
+    tx.update({"Time": 1000.0, "Amount": 50.0}, **overrides)
+    return tx
+
+
+def test_health(client):
+    assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_predict_flags_fraud_pattern(client):
+    body = client.post("/predict", json=transaction(V14=-5.0)).json()
+    assert body["is_fraud"] is True
+    assert body["top_reasons"][0]["feature"] == "V14"
+
+
+def test_predict_normal_transaction(client):
+    body = client.post("/predict", json=transaction(V14=2.0)).json()
+    assert body["is_fraud"] is False
+    assert 0.0 <= body["fraud_probability"] <= 1.0
+
+
+def test_negative_amount_rejected(client):
+    assert client.post("/predict", json=transaction(Amount=-10.0)).status_code == 422
