@@ -66,11 +66,17 @@ def main() -> None:
     log.info("Streaming %d transactions to %s/predict ...", len(stream), args.url)
 
     session = requests.Session()  # reuse one connection, like a real client
+
+    # Warm-up: the API loads the model on its first request, which can take a few
+    # seconds. Send one request first so that load time is not counted as latency.
+    first = {f: float(stream.iloc[0][f]) for f in FEATURES}
+    session.post(f"{args.url}/predict", json=first, timeout=120).raise_for_status()
+
     y_true, y_pred, latencies = [], [], []
     for _, row in stream.iterrows():
         payload = {f: float(row[f]) for f in FEATURES}
         start = time.perf_counter()
-        resp = session.post(f"{args.url}/predict", json=payload, timeout=5)
+        resp = session.post(f"{args.url}/predict", json=payload, timeout=30)
         latencies.append((time.perf_counter() - start) * 1000)
         resp.raise_for_status()
         result = resp.json()
