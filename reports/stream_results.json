@@ -1,0 +1,11 @@
+{
+  "transactions": 2046,
+  "frauds_in_stream": 52,
+  "alerts": 38,
+  "frauds_caught": 38,
+  "false_alarms": 0,
+  "frauds_missed": 14,
+  "latency_mean_ms": 27.8,
+  "latency_p50_ms": 27.2,
+  "latency_p95_ms": 37.4
+}
