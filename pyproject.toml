@@ -40,6 +40,7 @@ fraud-train = "fraud_detection.models.train_lgbm:main"
 fraud-threshold = "fraud_detection.models.threshold:main"
 fraud-explain = "fraud_detection.models.explain:main"
 fraud-benchmark = "fraud_detection.api.benchmark:main"
+fraud-stream = "fraud_detection.stream.simulate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
