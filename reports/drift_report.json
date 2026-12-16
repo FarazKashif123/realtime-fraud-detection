@@ -1,0 +1,296 @@
+{
+  "val": [
+    {
+      "feature": "V1",
+      "psi": 0.9383,
+      "status": "high"
+    },
+    {
+      "feature": "V3",
+      "psi": 0.777,
+      "status": "high"
+    },
+    {
+      "feature": "V28",
+      "psi": 0.534,
+      "status": "high"
+    },
+    {
+      "feature": "V11",
+      "psi": 0.3271,
+      "status": "high"
+    },
+    {
+      "feature": "V25",
+      "psi": 0.2198,
+      "status": "moderate"
+    },
+    {
+      "feature": "V15",
+      "psi": 0.207,
+      "status": "moderate"
+    },
+    {
+      "feature": "V12",
+      "psi": 0.1911,
+      "status": "moderate"
+    },
+    {
+      "feature": "V22",
+      "psi": 0.1713,
+      "status": "moderate"
+    },
+    {
+      "feature": "V5",
+      "psi": 0.1511,
+      "status": "moderate"
+    },
+    {
+      "feature": "V24",
+      "psi": 0.1158,
+      "status": "moderate"
+    },
+    {
+      "feature": "V21",
+      "psi": 0.1156,
+      "status": "moderate"
+    },
+    {
+      "feature": "V23",
+      "psi": 0.115,
+      "status": "moderate"
+    },
+    {
+      "feature": "V4",
+      "psi": 0.1047,
+      "status": "moderate"
+    },
+    {
+      "feature": "V26",
+      "psi": 0.1035,
+      "status": "moderate"
+    },
+    {
+      "feature": "V7",
+      "psi": 0.0784,
+      "status": "stable"
+    },
+    {
+      "feature": "V14",
+      "psi": 0.0637,
+      "status": "stable"
+    },
+    {
+      "feature": "V8",
+      "psi": 0.0594,
+      "status": "stable"
+    },
+    {
+      "feature": "V20",
+      "psi": 0.057,
+      "status": "stable"
+    },
+    {
+      "feature": "V6",
+      "psi": 0.0555,
+      "status": "stable"
+    },
+    {
+      "feature": "V9",
+      "psi": 0.0486,
+      "status": "stable"
+    },
+    {
+      "feature": "V13",
+      "psi": 0.0481,
+      "status": "stable"
+    },
+    {
+      "feature": "V27",
+      "psi": 0.0451,
+      "status": "stable"
+    },
+    {
+      "feature": "V10",
+      "psi": 0.0357,
+      "status": "stable"
+    },
+    {
+      "feature": "V17",
+      "psi": 0.032,
+      "status": "stable"
+    },
+    {
+      "feature": "V18",
+      "psi": 0.0246,
+      "status": "stable"
+    },
+    {
+      "feature": "V2",
+      "psi": 0.0208,
+      "status": "stable"
+    },
+    {
+      "feature": "V19",
+      "psi": 0.0177,
+      "status": "stable"
+    },
+    {
+      "feature": "V16",
+      "psi": 0.0039,
+      "status": "stable"
+    },
+    {
+      "feature": "Amount",
+      "psi": 0.0026,
+      "status": "stable"
+    }
+  ],
+  "test": [
+    {
+      "feature": "V1",
+      "psi": 1.0139,
+      "status": "high"
+    },
+    {
+      "feature": "V3",
+      "psi": 0.7534,
+      "status": "high"
+    },
+    {
+      "feature": "V28",
+      "psi": 0.5345,
+      "status": "high"
+    },
+    {
+      "feature": "V11",
+      "psi": 0.3414,
+      "status": "high"
+    },
+    {
+      "feature": "V25",
+      "psi": 0.2863,
+      "status": "high"
+    },
+    {
+      "feature": "V15",
+      "psi": 0.22,
+      "status": "moderate"
+    },
+    {
+      "feature": "V12",
+      "psi": 0.2196,
+      "status": "moderate"
+    },
+    {
+      "feature": "V5",
+      "psi": 0.1672,
+      "status": "moderate"
+    },
+    {
+      "feature": "V22",
+      "psi": 0.1638,
+      "status": "moderate"
+    },
+    {
+      "feature": "V4",
+      "psi": 0.149,
+      "status": "moderate"
+    },
+    {
+      "feature": "V26",
+      "psi": 0.1465,
+      "status": "moderate"
+    },
+    {
+      "feature": "V24",
+      "psi": 0.1342,
+      "status": "moderate"
+    },
+    {
+      "feature": "V23",
+      "psi": 0.1338,
+      "status": "moderate"
+    },
+    {
+      "feature": "V21",
+      "psi": 0.1005,
+      "status": "moderate"
+    },
+    {
+      "feature": "V14",
+      "psi": 0.0789,
+      "status": "stable"
+    },
+    {
+      "feature": "V7",
+      "psi": 0.0748,
+      "status": "stable"
+    },
+    {
+      "feature": "V6",
+      "psi": 0.0675,
+      "status": "stable"
+    },
+    {
+      "feature": "V9",
+      "psi": 0.0635,
+      "status": "stable"
+    },
+    {
+      "feature": "V20",
+      "psi": 0.0548,
+      "status": "stable"
+    },
+    {
+      "feature": "V17",
+      "psi": 0.0437,
+      "status": "stable"
+    },
+    {
+      "feature": "V27",
+      "psi": 0.0436,
+      "status": "stable"
+    },
+    {
+      "feature": "V8",
+      "psi": 0.0418,
+      "status": "stable"
+    },
+    {
+      "feature": "V13",
+      "psi": 0.0406,
+      "status": "stable"
+    },
+    {
+      "feature": "V19",
+      "psi": 0.0333,
+      "status": "stable"
+    },
+    {
+      "feature": "V10",
+      "psi": 0.0325,
+      "status": "stable"
+    },
+    {
+      "feature": "V18",
+      "psi": 0.0271,
+      "status": "stable"
+    },
+    {
+      "feature": "Amount",
+      "psi": 0.0223,
+      "status": "stable"
+    },
+    {
+      "feature": "V2",
+      "psi": 0.0213,
+      "status": "stable"
+    },
+    {
+      "feature": "V16",
+      "psi": 0.0108,
+      "status": "stable"
+    }
+  ]
+}
