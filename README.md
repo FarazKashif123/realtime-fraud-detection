@@ -4,6 +4,11 @@
 
 An end-to-end machine learning system that scores card transactions in real time, explains every decision, and is packaged for deployment.
 
+
+## Dashboard
+
+![Dashboard](reports/figures/dashboard.png)
+
 ## Results (test set: the final, unseen time period)
 
 | What | Result |
@@ -54,3 +59,4 @@ Python, pandas, pandera, scikit-learn, LightGBM, Optuna, MLflow, SHAP, FastAPI, 
 ## Dataset
 
 ULB Machine Learning Group, Credit Card Fraud Detection dataset (2013 European cardholders).
+
