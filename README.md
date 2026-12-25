@@ -19,6 +19,7 @@ An end-to-end machine learning system that scores card transactions in real time
 | Business cost vs default 0.5 cutoff | EUR 1,630 down to EUR 1,490 |
 | API latency (laptop, prediction + SHAP) | 31 ms mean, 64 ms p95 |
 | Streaming over HTTP (2,046 transactions) | 28 ms mean, 37 ms p95 |
+| Load test, 10 concurrent clients (Locust, laptop) | 133 req/s, p50 38 ms, p99 120 ms, 0 failures |
 
 Accuracy is not used: a model that never flags fraud is 99.8% accurate and useless. PR-AUC and frauds caught vs false alarms are the honest metrics here.
 
@@ -36,9 +37,11 @@ Accuracy is not used: a model that never flags fraud is 99.8% accurate and usele
 10. **Dashboard**: Streamlit app to score transactions and see performance and drift.
 11. **Quality**: pytest test suite, ruff, GitHub Actions CI on Python 3.11 and 3.12.
 
+12. **Load testing**: Locust with concurrent clients, plus a one-call SHAP fast path. Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
 ## Tech stack
 
-Python, pandas, pandera, scikit-learn, LightGBM, Optuna, MLflow, SHAP, FastAPI, Docker, Streamlit, pytest, GitHub Actions
+Python, pandas, pandera, scikit-learn, LightGBM, Optuna, MLflow, SHAP, FastAPI, Docker, Streamlit, Locust, pytest, GitHub Actions
 
 ## Run it
 
@@ -59,4 +62,5 @@ Python, pandas, pandera, scikit-learn, LightGBM, Optuna, MLflow, SHAP, FastAPI, 
 ## Dataset
 
 ULB Machine Learning Group, Credit Card Fraud Detection dataset (2013 European cardholders).
+
 
