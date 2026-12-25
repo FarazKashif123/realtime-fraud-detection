@@ -43,3 +43,14 @@ def test_predict_normal_transaction(client):
 
 def test_negative_amount_rejected(client):
     assert client.post("/predict", json=transaction(Amount=-10.0)).status_code == 422
+
+
+def test_fast_path_matches_predict_proba(client):
+    # The one-call SHAP shortcut must give the same probability as predict_proba.
+    model, _ = api.load_model()
+    tx = transaction(V14=-3.0, V10=-2.0)
+    row = pd.DataFrame([tx])[FEATURES]
+    expected = float(model.predict_proba(row)[0, 1])
+    proba, reasons = api.score_and_explain(model, row.to_numpy()[0])
+    assert proba == pytest.approx(expected, abs=1e-9)
+    assert len(reasons) == 3

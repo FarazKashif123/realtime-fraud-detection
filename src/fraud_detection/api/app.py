@@ -14,13 +14,12 @@ import json
 from functools import lru_cache
 
 import joblib
-import pandas as pd
+import numpy as np
 from fastapi import FastAPI
 from pydantic import BaseModel, Field, create_model
 
 from fraud_detection.config import PROJECT_ROOT
 from fraud_detection.data.validate import FEATURES, PCA_FEATURES
-from fraud_detection.models.explain import explain_one
 
 MODEL_PATH = PROJECT_ROOT / "models" / "lgbm.joblib"
 THRESHOLD_PATH = PROJECT_ROOT / "reports" / "threshold_results.json"
@@ -65,14 +64,39 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+def score_and_explain(model, values: np.ndarray, top_k: int = 3) -> tuple[float, list[dict]]:
+    """Fraud probability and top reasons from ONE model call.
+
+    pred_contrib=True returns a SHAP value per feature plus a bias term. Their sum is
+    the model's raw score (log-odds), so the probability is just sigmoid(sum). That
+    gives us the prediction and the explanation together, without a second pass
+    through the trees and without building a pandas DataFrame per request.
+    """
+    contrib = model.booster_.predict(values.reshape(1, -1), pred_contrib=True)[0]
+    proba = float(1.0 / (1.0 + np.exp(-contrib.sum())))
+    shap = contrib[:-1]  # last column is the bias
+    top = np.argsort(-np.abs(shap))[:top_k]
+    reasons = [
+        {
+            "feature": FEATURES[i],
+            "value": float(values[i]),
+            "impact": float(shap[i]),
+            "direction": "towards fraud" if shap[i] > 0 else "towards normal",
+        }
+        for i in top
+    ]
+    return proba, reasons
+
+
 @app.post("/predict", response_model=Prediction)
 def predict(tx: Transaction) -> Prediction:  # type: ignore[valid-type]
     model, threshold = load_model()
-    row = pd.DataFrame([tx.model_dump()])[FEATURES]
-    proba = float(model.predict_proba(row)[0, 1])
+    data = tx.model_dump()
+    values = np.array([data[f] for f in FEATURES], dtype=np.float64)
+    proba, reasons = score_and_explain(model, values)
     return Prediction(
         fraud_probability=proba,
         is_fraud=proba >= threshold,
         threshold=threshold,
-        top_reasons=explain_one(model, row, top_k=3),
+        top_reasons=reasons,
     )
