@@ -40,8 +40,15 @@ def total_cost(y_true, scores, threshold: float) -> float:
 
 def best_threshold(y_true, scores) -> float:
     """Try 999 cutoffs between 0.001 and 0.999 and keep the cheapest one."""
+    y_true, scores = np.asarray(y_true), np.asarray(scores)
     candidates = np.linspace(0.001, 0.999, 999)
-    costs = [total_cost(y_true, scores, t) for t in candidates]
+    # With sorted scores, one binary search per cutoff counts how many fall below it,
+    # so the PR and ROC curves are not recomputed 999 times just to get two counts.
+    fraud = np.sort(scores[y_true == 1])
+    legit = np.sort(scores[y_true == 0])
+    missed = np.searchsorted(fraud, candidates, side="left")
+    false_alarms = len(legit) - np.searchsorted(legit, candidates, side="left")
+    costs = missed * COST_MISSED_FRAUD + false_alarms * COST_FALSE_ALARM
     return float(candidates[int(np.argmin(costs))])
 
 

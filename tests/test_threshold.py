@@ -17,3 +17,13 @@ def test_best_threshold_catches_cheap_fraud():
     t = best_threshold(Y, SCORES)
     assert t <= 0.25
     assert total_cost(Y, SCORES, t) <= 5.0
+
+
+def test_best_threshold_matches_brute_force():
+    rng = np.random.default_rng(0)
+    y = (rng.random(500) < 0.1).astype(int)
+    # Rounded scores land exactly on the cutoffs, which checks the >= boundary too.
+    scores = np.clip(rng.normal(0.3 + 0.3 * y, 0.15), 0, 1).round(3)
+    candidates = np.linspace(0.001, 0.999, 999)
+    costs = [total_cost(y, scores, t) for t in candidates]
+    assert best_threshold(y, scores) == candidates[int(np.argmin(costs))]
