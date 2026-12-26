@@ -36,7 +36,6 @@ Accuracy is not used: a model that never flags fraud is 99.8% accurate and usele
 9. **Drift monitoring**: PSI per feature; 5 features shifted strongly between training and test periods, which explains the lower test score and is the trigger for retraining.
 10. **Dashboard**: Streamlit app to score transactions and see performance and drift.
 11. **Quality**: pytest test suite, ruff, GitHub Actions CI on Python 3.11 and 3.12.
-
 12. **Load testing**: Locust with concurrent clients, plus a one-call SHAP fast path. Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Tech stack
@@ -52,6 +51,16 @@ Python, pandas, pandera, scikit-learn, LightGBM, Optuna, MLflow, SHAP, FastAPI, 
     docker compose up --build              # same API in a container
     streamlit run src/fraud_detection/dashboard.py
     fraud-stream --n 2000; fraud-drift
+
+Optional: `fraud-eda` (charts), `fraud-baseline` (baseline models), `fraud-explain` (SHAP importance), `fraud-benchmark` (in-process API latency).
+
+### Example request
+
+    curl -X POST http://127.0.0.1:8000/predict \
+      -H "Content-Type: application/json" \
+      -d '{"Time": 1000, "Amount": 50, "V14": -5.0, "V10": -2.0}'
+
+The response has `fraud_probability`, `is_fraud`, the `threshold` used and the `top_reasons` behind the score. `Time` and `Amount` are required, any of V1 to V28 left out counts as 0, and unknown field names return a 422 error.
 
 ## Limitations
 
