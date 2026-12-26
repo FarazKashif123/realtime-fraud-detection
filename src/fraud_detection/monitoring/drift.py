@@ -43,7 +43,12 @@ def psi(expected: np.ndarray, actual: np.ndarray, bins: int = 10) -> float:
     Bins are the deciles of the reference data, so each bin holds about 10% of it.
     PSI adds up, over the bins, (new% - ref%) * ln(new% / ref%).
     """
+    if len(expected) == 0 or len(actual) == 0:
+        raise ValueError("PSI needs at least one value in both samples")
     edges = np.unique(np.quantile(expected, np.linspace(0, 1, bins + 1)))
+    if len(edges) == 1:
+        # Constant reference: use the bins below / equal / above that one value.
+        edges = np.array([-np.inf, edges[0], np.nextafter(edges[0], np.inf), np.inf])
     edges[0], edges[-1] = -np.inf, np.inf
     ref = np.histogram(expected, edges)[0] / len(expected)
     new = np.histogram(actual, edges)[0] / len(actual)
