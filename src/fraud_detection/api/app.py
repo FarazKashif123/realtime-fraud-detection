@@ -16,7 +16,7 @@ from functools import lru_cache
 import joblib
 import numpy as np
 from fastapi import FastAPI
-from pydantic import BaseModel, Field, create_model
+from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from fraud_detection.config import PROJECT_ROOT
 from fraud_detection.data.validate import FEATURES, PCA_FEATURES
@@ -25,8 +25,10 @@ MODEL_PATH = PROJECT_ROOT / "models" / "lgbm.joblib"
 THRESHOLD_PATH = PROJECT_ROOT / "reports" / "threshold_results.json"
 
 # Request body: Time, V1..V28, Amount. Built in a loop instead of typing 28 fields.
+# Unknown fields are refused: a typo like "v14" would otherwise be dropped and V14 scored as 0.
 Transaction = create_model(
     "Transaction",
+    __config__=ConfigDict(extra="forbid"),
     Time=(float, Field(ge=0, description="Seconds since the first transaction")),
     **{v: (float, 0.0) for v in PCA_FEATURES},
     Amount=(float, Field(ge=0, description="Transaction amount")),

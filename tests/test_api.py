@@ -45,6 +45,13 @@ def test_negative_amount_rejected(client):
     assert client.post("/predict", json=transaction(Amount=-10.0)).status_code == 422
 
 
+def test_unknown_field_rejected(client):
+    # "v14" is a typo for "V14"; scoring it as V14=0 would hide a fraud.
+    response = client.post("/predict", json={"Time": 1000.0, "Amount": 50.0, "v14": -5.0})
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["body", "v14"]
+
+
 def test_fast_path_matches_predict_proba(client):
     # The one-call SHAP shortcut must give the same probability as predict_proba.
     model, _ = api.load_model()
